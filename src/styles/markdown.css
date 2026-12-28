@@ -27,7 +27,7 @@
 }
 
 .markdown a {
-  @apply font-normal text-accent hover:underline underline-offset-2;
+  @apply font-normal text-accent underline decoration-accent/50 hover:decoration-current underline-offset-2;
 }
 
 .markdown a + .icon-external-link {
@@ -100,7 +100,7 @@
 }
 
 .markdown .heading-anchor {
-  @apply ml-1 opacity-0 hover:no-underline;
+  @apply ml-1 opacity-0 no-underline;
 }
 
 .markdown .heading:hover .heading-anchor,

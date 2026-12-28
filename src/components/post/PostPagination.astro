@@ -38,7 +38,9 @@ if (current < total)
         return (
           <span
             class="size-8 rounded-lg flex items-center justify-center cursor-default select-none"
-            class:list={[{ 'text-white bg-accent dark:text-black': item.page === current }]}
+            class:list={[
+              { 'text-white bg-(--text-color-accent) dark:text-black': item.page === current },
+            ]}
           >
             {item.icon ? <i class={`iconfont icon-${item.icon}`} /> : item.page}
           </span>

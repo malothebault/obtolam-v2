@@ -1,0 +1,28 @@
+---
+// Remplace @vercel/speed-insights/astro : Swup réexécute les scripts à chaque navigation,
+// et le composant d'origine échoue en déclarant deux fois le même élément personnalisé.
+---
+
+<div
+  id="speed-insights"
+  hidden
+  data-pathname={Astro.url.pathname}
+  data-params={JSON.stringify(Astro.params)}
+>
+</div>
+
+<script>
+  import { computeRoute, injectSpeedInsights } from '@vercel/speed-insights'
+
+  // window.si existe dès la première injection
+  if (!window.si) {
+    const { pathname = '', params = '{}' } =
+      document.querySelector<HTMLElement>('#speed-insights')?.dataset ?? {}
+
+    injectSpeedInsights({
+      framework: 'astro',
+      route: computeRoute(pathname, JSON.parse(params)),
+      basePath: import.meta.env.PUBLIC_VERCEL_OBSERVABILITY_BASEPATH,
+    })
+  }
+</script>

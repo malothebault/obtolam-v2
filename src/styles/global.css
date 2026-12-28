@@ -7,7 +7,7 @@
 
 @custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
 
-/* The --accent-rgb and --color-(text|bg|border)-* values are set in AccentColorInjector.astro */
+/* The --accent-rgb, --accent-text-rgb and --color-(text|bg|border)-* values are set in AccentColorInjector.astro */
 @theme {
   --font-*: initial;
   --font-sans:
@@ -29,6 +29,7 @@
 
   --color-accent: rgb(var(--accent-rgb));
 
+  --text-color-accent: rgb(var(--accent-text-rgb));
   --text-color-primary: rgb(var(--color-text-primary));
   --text-color-secondary: rgb(var(--color-text-secondary));
 
@@ -83,7 +84,7 @@
 }
 
 ::selection {
-  background-color: var(--color-accent);
+  background-color: var(--text-color-accent);
   color: white;
 }
 

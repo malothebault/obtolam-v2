@@ -35,9 +35,9 @@ export function PostCopyright({
       <p>Auteur : {author.name}</p>
       <p>
         <span>Lien : {url}</span>{' '}
-        <span role="button" className="cursor-pointer select-none" onClick={handleCopyUrl}>
+        <button type="button" className="select-none hover:text-accent" onClick={handleCopyUrl}>
           [Copier]
-        </span>
+        </button>
       </p>
       <p>Dernière mise à jour : {lastModStr}</p>
       <hr className="my-3 border-primary" />
@@ -47,12 +47,12 @@ export function PostCopyright({
         </div>
         <p>
           Pour toute reproduction commerciale, veuillez contacter le webmaster pour obtenir une
-          autorisation. Pour toute reproduction non commerciale, veuillez indiquer la source de cet
-          article et un lien vers l'article. Vous êtes libre de reproduire et de distribuer l'œuvre
-          sous n'importe quelle forme et dans n'importe quel média, de la modifier et de la créer, à
-          condition d'utiliser le même accord de licence pour la distribution d'œuvres dérivées.
+          autorisation. Pour toute reproduction non commerciale, veuillez indiquer la source et
+          ajouter un lien vers l'article. Vous êtes libre de reproduire et de distribuer l'œuvre
+          sous n'importe quelle forme et sur n'importe quel support, de l'adapter et de vous en
+          inspirer, à condition de distribuer les œuvres dérivées sous la même licence.
           <br />
-          Cet article utilise une licence&nbsp;
+          Cet article est sous licence&nbsp;
           <a
             className="hover:underline hover:text-accent underline-offset-2"
             href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr"

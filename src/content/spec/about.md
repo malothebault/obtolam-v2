@@ -3,13 +3,13 @@ title: À propos
 description: Tout savoir sur ce blog et son auteur
 ---
 
-## À propos de Obtolam.fr
+## À propos d'Obtolam.fr
 
-J'ai commencé ce blog dans le but d'écrire les choses qui me passaient par la tête, de progresser et de bidouiller sur la création d'un site web mais aussi d'approfondir, structurer et coucher sur papier les sujets qui m'intéressent et/ou m'intriguent
+J'ai commencé ce blog dans le but d'écrire les choses qui me passaient par la tête, de progresser et de bidouiller sur la création d'un site web, mais aussi d'approfondir, de structurer et de coucher sur le papier les sujets qui m'intéressent et/ou m'intriguent.
 
 ## À propos de moi
 
-Je ne cherche pas à révéler mon identité mais je pense qu'en cherchant bien vous pouvez la trouver 🕵️
+Je ne cherche pas à révéler mon identité, mais je pense qu'en cherchant bien, vous pourrez la trouver 🕵️
 
 ## Remerciements et crédits
 

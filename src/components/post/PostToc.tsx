@@ -35,7 +35,7 @@ export function PostToc({ headings }: { headings: MarkdownHeading[] }) {
 
   return (
     <ul
-      className="relative overflow-y-auto space-y-2 group text-sm"
+      className="relative overflow-y-auto space-y-2 text-sm"
       style={{
         maxHeight: 'min(380px, calc(100vh - 250px))',
         scrollbarWidth: 'none',
@@ -86,7 +86,6 @@ export function TocItem({
     if (itemTop < 0 || itemBottom > containerHeight) {
       if (scrollDirection === 'up') {
         $container.scrollTop = itemOffsetTop - containerHeight + itemHeight
-
       } else {
         $container.scrollTop = itemOffsetTop
       }
@@ -104,8 +103,8 @@ export function TocItem({
       ></span>
       <a
         className={clsx(
-          'inline-block pl-8 opacity-0 transition-opacity duration-300',
-          isActive ? 'opacity-100' : 'group-hover:opacity-100 text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100',
+          'inline-block pl-8 transition-colors duration-300',
+          isActive ? 'text-accent font-semibold' : 'text-secondary hover:text-primary',
         )}
         href={`#${slug}`}
       >

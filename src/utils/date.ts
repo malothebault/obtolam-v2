@@ -8,7 +8,7 @@ export function getRelativeTime(startDate: Date, endDate = new Date()) {
   }
   const diffMinutes = Math.floor(diffSeconds / 60)
   if (diffMinutes < 10) {
-    return "à l'instant"
+    return "À l'instant"
   }
   if (diffMinutes < 60) {
     return `Il y a ${diffMinutes} minutes`
@@ -24,32 +24,36 @@ export function getRelativeTime(startDate: Date, endDate = new Date()) {
   return null
 }
 
-// Ajouter 0 avant un chiffre
-function padZero(number: number, len = 2) {
-  return number.toString().padStart(len, '0')
+// Dates toujours affichées à l'heure de Paris : même résultat au build et chez tous les visiteurs
+const dateFormatter = new Intl.DateTimeFormat('fr-FR', {
+  timeZone: 'Europe/Paris',
+  weekday: 'long',
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit',
+  hour: '2-digit',
+  minute: '2-digit',
+  hourCycle: 'h23',
+})
+
+function getDateParts(date: Date) {
+  const parts: Partial<Record<Intl.DateTimeFormatPartTypes, string>> = {}
+  for (const { type, value } of dateFormatter.formatToParts(date)) {
+    parts[type] = value
+  }
+  return parts
 }
 
-// Obtenir une date formatée, format : 1er janvier 2024, lundi
+// Obtenir une date formatée, format : lundi 01/01/2024
 export function getFormattedDate(date: Date) {
-  const year = date.getFullYear()
-  const month = padZero(date.getMonth() + 1)
-  const day = padZero(date.getDate())
-  const week = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'][
-    date.getDay()
-  ]
-
-  return `${week} ${day}/${month}/${year}`
+  const { weekday, day, month, year } = getDateParts(date)
+  return `${weekday} ${day}/${month}/${year}`
 }
 
-// Obtenir une date et heure formatées, format : 1er janvier 2024 12:00
+// Obtenir une date et heure formatées, format : 12:00 le 01/01/2024
 export function getFormattedDateTime(date: Date) {
-  const year = date.getFullYear()
-  const month = padZero(date.getMonth() + 1)
-  const day = padZero(date.getDate())
-  const hours = padZero(date.getHours())
-  const minutes = padZero(date.getMinutes())
-
-  return `${hours}:${minutes} le ${day}/${month}/${year}`
+  const { hour, minute, day, month, year } = getDateParts(date)
+  return `${hour}:${minute} le ${day}/${month}/${year}`
 }
 
 // Obtenir le nombre de jours entre deux dates
@@ -57,12 +61,21 @@ export function getDiffInDays(startDate: Date, endDate = new Date()) {
   return Math.floor((endDate.getTime() - startDate.getTime()) / (1000 * 86400))
 }
 
-// Obtenir une date courte, format : 04-20
+// Obtenir une date courte, format : 20/04
 export function getShortDate(date: Date) {
-  const month = padZero(date.getMonth() + 1)
-  const day = padZero(date.getDate())
-
+  const { day, month } = getDateParts(date)
   return `${day}/${month}`
+}
+
+// Obtenir l'année de la date donnée
+export function getYear(date: Date) {
+  return Number(getDateParts(date).year)
+}
+
+// Obtenir le rang du jour dans l'année (1er janvier = 1), sans décalage dû à l'heure d'été
+export function getDayOfYear(date: Date) {
+  const year = date.getFullYear()
+  return (Date.UTC(year, date.getMonth(), date.getDate()) - Date.UTC(year, 0, 0)) / 86400000
 }
 
 // Obtenir le nombre total de jours dans l'année de la date donnée

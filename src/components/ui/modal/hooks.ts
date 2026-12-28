@@ -20,7 +20,10 @@ export function useModal() {
         ...props,
         id: props.id ?? modalId,
       }
-      setModalStack((stack) => [...stack, modalProps])
+      // Un id déjà présent n'est pas empilé une seconde fois
+      setModalStack((stack) =>
+        stack.some((modal) => modal.id === modalProps.id) ? stack : [...stack, modalProps],
+      )
       return () => {
         setModalStack((stack) => stack.filter((modal) => modal.id !== modalProps.id))
       }

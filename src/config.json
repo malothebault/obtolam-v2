@@ -60,7 +60,7 @@
     },
     "text": {
       "primary": { "light": "#373a3c", "dark": "#ffffff" },
-      "secondary": { "light": "#71717a", "dark": "#d1d5db" }
+      "secondary": { "light": "#66666e", "dark": "#d1d5db" }
     },
     "border": {
       "primary": { "light": "#e4e4e7", "dark": "#3f3f46" }

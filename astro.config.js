@@ -31,6 +31,8 @@ export default defineConfig({
       animationClass: 'swup-transition-',
       containers: ['main'],
       morph: ['[component-export="Provider"]'],
+      // Swup ignore scroll-padding-top : garder les titres visibles sous l'en-tête fixe (64px)
+      smoothScrolling: { offset: 72 },
     }),
   ],
   markdown: {

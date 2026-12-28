@@ -7,12 +7,13 @@ import { getSortedPosts } from '@/utils/content'
 import MarkdownWrapper from '@/components/MarkdownWrapper.astro'
 import SectionBlock from '@/components/SectionBlock.astro'
 import { PostToc } from '@/components/post/PostToc'
+import MobileToc from '@/components/post/MobileToc.astro'
 import PostMetaInfo from '@/components/post/PostMetaInfo.astro'
 import PostArchiveInfo from '@/components/post/PostArchiveInfo.astro'
 import { ReadingProgress } from '@/components/post/ReadingProgress'
 import { Outdate } from '@/components/post/Outdate'
 import PostNav from '@/components/post/PostNav.astro'
-import { ActionAside } from '@/components/post/ActionAside'
+import { ActionAside, ActionBar } from '@/components/post/ActionAside'
 import { PostCopyright } from '@/components/post/PostCopyright'
 
 export const getStaticPaths = (async () => {
@@ -84,6 +85,7 @@ const lastMod = current.data.lastMod || current.data.date
         <div>
           <Outdate lastMod={lastMod} client:idle />
         </div>
+        <MobileToc headings={headings} />
       </header>
     </div>
     <div class="col-start-1 min-w-0">
@@ -95,7 +97,6 @@ const lastMod = current.data.lastMod || current.data.date
       <aside class="sticky top-20">
         <SectionBlock title="Sommaire">
           <PostToc headings={headings} client:idle />
-          <hr class="my-2 border-primary max-w-[100px]" />
           <ReadingProgress client:idle />
         </SectionBlock>
         <ActionAside client:idle />
@@ -103,6 +104,9 @@ const lastMod = current.data.lastMod || current.data.date
     </div>
     <div data-pagefind-ignore>
       <section class="space-y-6">
+        <div class="lg:hidden">
+          <ActionBar client:visible />
+        </div>
         <div>
           <PostCopyright
             title={current.data.title}

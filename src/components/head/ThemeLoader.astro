@@ -1,17 +1,12 @@
-<script>
-  import { getLocalTheme, getSystemTheme, changePageTheme } from '@/utils/theme'
+---
+import { themeKey } from '@/utils/theme'
 
-  function load() {
-    const localTheme = getLocalTheme()
-    const systemTheme = getSystemTheme()
-    if (localTheme === 'system') {
-      changePageTheme(systemTheme)
-    } else {
-      changePageTheme(localTheme)
-    }
-  }
+// Script en ligne et bloquant : le thème doit être posé avant le premier affichage,
+// sinon la page apparaît en blanc avant de passer en sombre.
+---
 
-  load()
-
-  // document.addEventListener('swup:content:replace', load)
+<script is:inline define:vars={{ themeKey }}>
+  const saved = localStorage.getItem(themeKey)
+  const system = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+  document.documentElement.dataset.theme = saved === 'dark' || saved === 'light' ? saved : system
 </script>
