@@ -9,10 +9,10 @@ import { rehypeHeading } from './src/plugins/rehypeHeading'
 import remarkDirective from 'remark-directive'
 import { remarkSpoiler } from './src/plugins/remarkSpoiler'
 import { remarkEmbed } from './src/plugins/remarkEmbed'
-import tailwind from '@astrojs/tailwind'
+import tailwindcss from '@tailwindcss/vite'
 import react from '@astrojs/react'
 import sitemap from '@astrojs/sitemap'
-import { rehypeHeadingIds } from '@astrojs/markdown-remark'
+import { rehypeHeadingIds, unified } from '@astrojs/markdown-remark'
 import { site } from './src/config.json'
 import remarkMath from 'remark-math'
 import rehypeKatex from 'rehype-katex'
@@ -21,8 +21,9 @@ import swup from '@swup/astro'
 // https://astro.build/config
 export default defineConfig({
   site: site.url,
+  // Astro 7 supprime par défaut les espaces entre les éléments en ligne
+  compressHTML: true,
   integrations: [
-    tailwind(),
     react(),
     sitemap(),
     swup({
@@ -34,21 +35,24 @@ export default defineConfig({
   ],
   markdown: {
     syntaxHighlight: false,
-    smartypants: false,
-    remarkPlugins: [remarkMath, remarkDirective, remarkEmbed, remarkSpoiler, remarkReadingTime],
-    rehypePlugins: [
-      rehypeHeadingIds,
-      rehypeKatex,
-      rehypeLink,
-      rehypeImage,
-      rehypeHeading,
-      rehypeCodeBlock,
-      rehypeCodeHighlight,
-      rehypeTableBlock,
-    ],
-    remarkRehype: { footnoteLabel: 'Sources', footnoteBackLabel: 'Revenir à la citation' },
+    processor: unified({
+      smartypants: false,
+      remarkPlugins: [remarkMath, remarkDirective, remarkEmbed, remarkSpoiler, remarkReadingTime],
+      rehypePlugins: [
+        rehypeHeadingIds,
+        rehypeKatex,
+        rehypeLink,
+        rehypeImage,
+        rehypeHeading,
+        rehypeCodeBlock,
+        rehypeCodeHighlight,
+        rehypeTableBlock,
+      ],
+      remarkRehype: { footnoteLabel: 'Sources', footnoteBackLabel: 'Revenir à la citation' },
+    }),
   },
   vite: {
+    plugins: [tailwindcss()],
     build: {
       rollupOptions: {
         external: ['/pagefind/pagefind.js'],

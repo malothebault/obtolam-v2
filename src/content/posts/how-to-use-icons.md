@@ -3,7 +3,6 @@ title: Comment utiliser les icônes dans Gyoza ?
 date: 2024-05-08T10:54:27.000Z
 tags: [Icon]
 category: Tutoriel
-comments: true
 draft: false
 ---
 
@@ -35,7 +34,7 @@ J'ai également essayé d'utiliser iconify dans le projet, mais pour les raisons
 
 Je dois admettre que la solution actuelle pour les icônes n'est pas élégante, je dois mettre à jour les fichiers de police et CSS correspondants chaque fois que l'ensemble d'icônes est modifié. De plus, il devient difficile pour les autres de gérer l'ensemble d'icônes.
 
-Je pourrais essayer d'autres méthodes à l'avenir, comme [@iconify/tailwind](https://github.com/iconify/iconify/tree/main/plugins/tailwind), si vous avez une meilleure solution, n'hésitez pas à me laisser un commentaire.
+Je pourrais essayer d'autres méthodes à l'avenir, comme [@iconify/tailwind](https://github.com/iconify/iconify/tree/main/plugins/tailwind). Toute meilleure solution est la bienvenue.
 
 ## Personnalisation des icônes
 

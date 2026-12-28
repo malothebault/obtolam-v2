@@ -1,3 +1,5 @@
+import { pluralize } from '@/utils/text'
+
 // Obtenir le temps relatif entre deux dates
 export function getRelativeTime(startDate: Date, endDate = new Date()) {
   const diffSeconds = Math.floor((endDate.getTime() - startDate.getTime()) / 1000)
@@ -13,11 +15,11 @@ export function getRelativeTime(startDate: Date, endDate = new Date()) {
   }
   const diffHours = Math.floor(diffMinutes / 60)
   if (diffHours < 24) {
-    return `Il y a ${diffHours} heures`
+    return `Il y a ${pluralize(diffHours, 'heure')}`
   }
   const diffDays = Math.floor(diffHours / 24)
   if (diffDays < 10) {
-    return `Il y a ${diffDays} jours`
+    return `Il y a ${pluralize(diffDays, 'jour')}`
   }
   return null
 }

@@ -23,7 +23,7 @@ export function ReadingProgress() {
 
   return (
     <div>
-      <span className="text-sm">Progerssion {percent}%</span>
+      <span className="text-sm">Progression {percent}%</span>
     </div>
   )
 }

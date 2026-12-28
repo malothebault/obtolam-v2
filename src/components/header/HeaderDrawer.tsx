@@ -89,9 +89,9 @@ const TriggerButton = forwardRef<HTMLButtonElement>((props, ref) => {
   return (
     <button
       ref={ref}
-      className="size-9 rounded-full shadow-lg shadow-zinc-800/5 border border-primary bg-white/50 dark:bg-zinc-800/50 backdrop-blur"
+      className="size-9 rounded-full shadow-lg shadow-zinc-800/5 border border-primary bg-white/50 dark:bg-zinc-800/50 backdrop-blur-sm"
       type="button"
-      aria-label="Open menu"
+      aria-label="Ouvrir le menu"
       {...props}
     >
       <i className="iconfont icon-menu"></i>

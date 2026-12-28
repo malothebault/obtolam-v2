@@ -17,7 +17,7 @@ export function rehypeHeading() {
           {
             href: `#${node.properties.id}`,
             class: 'heading-anchor',
-            ariaLabel: 'Heading Anchor',
+            ariaLabel: 'Lien vers cette section',
           },
           h('i', { class: 'iconfont icon-link' }),
         )

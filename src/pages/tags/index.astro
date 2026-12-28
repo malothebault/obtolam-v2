@@ -2,6 +2,7 @@
 import TagList from '@/components/TagList.astro'
 import Highlight from '@/components/Highlight.astro'
 import { getAllTags } from '@/utils/content'
+import { pluralize } from '@/utils/text'
 import PageLayout from '@/layouts/PageLayout.astro'
 
 const allTags = await getAllTags()
@@ -13,7 +14,7 @@ const allTags = await getAllTags()
       <h1 class="text-4xl font-bold">
         <Highlight>Tous les tags</Highlight>
       </h1>
-      <p>Il y a {allTags.length} tags</p>
+      <p>Il y a {pluralize(allTags.length, 'tag')}</p>
     </header>
 
     <TagList tags={allTags} />

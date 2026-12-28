@@ -1,5 +1,6 @@
 ---
 import { RelativeDate } from './RelativeDate'
+import { pluralize } from '@/utils/text'
 
 interface Props {
   date: Date
@@ -20,7 +21,7 @@ const { date, lastMod, words, readingMinutes, class: className } = Astro.props
   </div>
   <div>
     <i class="iconfont icon-file-list"></i>
-    <span>{words} mots</span>
+    <span>{pluralize(words, 'mot')}</span>
   </div>
   <div>
     <i class="iconfont icon-timer"></i>

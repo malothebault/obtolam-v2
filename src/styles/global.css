@@ -1,8 +1,70 @@
+@import 'tailwindcss';
 @import './iconfont.css';
 @import './shiki.css';
 @import './markdown.css';
 @import './signature.css';
 @import './swup.css';
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+/* The --accent-rgb and --color-(text|bg|border)-* values are set in AccentColorInjector.astro */
+@theme {
+  --font-*: initial;
+  --font-sans:
+    'Noto Sans SC', 'Source Han Sans SC', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+    'Segoe UI Symbol', 'Noto Color Emoji';
+  --font-serif: 'Noto Serif SC', 'Source Han Serif SC', 'Source Han Serif', serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
+
+  --text-*: initial;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+  --text-4xl: 2.25rem;
+  --text-5xl: 3rem;
+
+  --color-accent: rgb(var(--accent-rgb));
+
+  --text-color-primary: rgb(var(--color-text-primary));
+  --text-color-secondary: rgb(var(--color-text-secondary));
+
+  --background-color-root: rgb(var(--color-bg-root));
+  --background-color-primary: rgb(var(--color-bg-primary));
+  --background-color-secondary: rgb(var(--color-bg-secondary));
+
+  --border-color-primary: rgb(var(--color-border-primary));
+
+  --min-height-main: calc(100vh - 200px);
+
+  --transition-property-bg-color: background-color;
+
+  --z-index-1: 1;
+}
+
+/* Keep the Tailwind CSS v3 defaults that changed in v4 */
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--color-gray-400);
+  }
+}
 
 @font-face {
   font-family: 'Atkinson';
@@ -21,22 +83,18 @@
 }
 
 ::selection {
-  background-color: theme('colors.accent');
+  background-color: var(--color-accent);
   color: white;
 }
 
 [data-theme='dark'] ::selection {
-  background-color: theme('colors.accent/0.3');
+  background-color: --alpha(var(--color-accent) / 30%);
 }
 
 html {
-  color: theme('textColor.primary');
-  background-color: theme('backgroundColor.root');
+  color: var(--text-color-primary);
+  background-color: var(--background-color-root);
   scroll-padding-top: 64px;
-}
-
-html.gray {
-  filter: grayscale(1);
 }
 
 * {

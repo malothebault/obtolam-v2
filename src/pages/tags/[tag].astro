@@ -1,6 +1,7 @@
 ---
 import type { GetStaticPaths } from 'astro'
 import { getAllTags, getOldestPosts, slugify } from '@/utils/content'
+import { pluralize } from '@/utils/text'
 import PageLayout from '@/layouts/PageLayout.astro'
 import Timeline from '@/components/Timeline.astro'
 import Highlight from '@/components/Highlight.astro'
@@ -39,7 +40,7 @@ const oldestPosts = await getOldestPosts().then((posts) => {
       <h1 class="text-4xl font-bold">
         Tag | <Highlight>{tag.name}</Highlight>
       </h1>
-      <p>Il y a {tag.count} article</p>
+      <p>Il y a {pluralize(tag.count, 'article')}</p>
     </header>
     <Timeline posts={oldestPosts} />
   </div>

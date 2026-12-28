@@ -18,7 +18,7 @@
   "hero": {
     "name": "Obtolam",
     "bio": "Encore un blog perso !",
-    "description": "Mais peut être que vous y trouverez des choses intéressantes... ou pas 🤷‍♂️",
+    "description": "Mais peut-être que vous y trouverez des choses intéressantes... ou pas 🤷‍♂️",
     "socials": [
       {
         "name": "Github",
@@ -98,9 +98,6 @@
   },
   "footer": {
     "startTime": "2024-09-01T00:00:00Z"
-  },
-  "waline": {
-    "serverURL": "https://obtolam-comments.vercel.app/"
   },
   "sponsor": {
     "kofi": "https://ko-fi.com/obtolam"

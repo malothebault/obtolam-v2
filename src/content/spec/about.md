@@ -1,7 +1,6 @@
 ---
 title: À propos
 description: Tout savoir sur ce blog et son auteur
-comments: false
 ---
 
 ## À propos de Obtolam.fr

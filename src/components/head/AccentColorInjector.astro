@@ -21,7 +21,7 @@
 
     const $style = document.createElement('style')
     $style.textContent = `html {
-  --color-accent: ${getRgbVal(chroma(accentColor.light))};
+  --accent-rgb: ${getRgbVal(chroma(accentColor.light))};
   --color-bg-root: ${getRgbVal(rootBgColor.light)};
   --color-bg-primary: ${getRgbVal(chroma(themeColor.bg.primary.light))};
   --color-bg-secondary: ${getRgbVal(chroma(themeColor.bg.secondary.light))};
@@ -30,7 +30,7 @@
   --color-border-primary: ${getRgbVal(chroma(themeColor.border.primary.light))};
 }
 [data-theme='dark'] {
-  --color-accent: ${getRgbVal(chroma(accentColor.dark))};
+  --accent-rgb: ${getRgbVal(chroma(accentColor.dark))};
   --color-bg-root: ${getRgbVal(rootBgColor.dark)};
   --color-bg-primary: ${getRgbVal(chroma(themeColor.bg.primary.dark))};
   --color-bg-secondary: ${getRgbVal(chroma(themeColor.bg.secondary.dark))};

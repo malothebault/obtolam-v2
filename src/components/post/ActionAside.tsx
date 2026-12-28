@@ -52,7 +52,7 @@ function ShareButton() {
   const { present } = useModal()
 
   const url = new URL(postSlug, site.url).href
-  const text = `Hey, je pense que cet article,「${postTitle}」 va te plaire !`
+  const text = `Hey, je pense que cet article, « ${postTitle} », va te plaire !`
 
   const openModal = () => {
     present({
@@ -63,7 +63,7 @@ function ShareButton() {
   return (
     <button
       type="button"
-      aria-label="Share this post"
+      aria-label="Partager l'article"
       className="size-6 text-xl leading-none hover:text-accent"
       onClick={() => openModal()}
     >
@@ -93,7 +93,7 @@ function ShareModal({ url, text }: { url: string; text: string }) {
                 key={item.name}
                 onClick={() => item.onClick({ url, text })}
                 role="button"
-                aria-label={`Share to ${item.name}`}
+                aria-label={item.name}
               >
                 <i className={clsx('iconfont text-accent', item.icon)}></i>
                 <span>{item.name}</span>
@@ -118,7 +118,7 @@ function DonateButton() {
   return (
     <button
       type="button"
-      aria-label="Donate to author"
+      aria-label="Faire un don"
       className="size-6 text-xl leading-none hover:text-accent"
       onClick={() => openDonate()}
     >
@@ -135,12 +135,13 @@ function DonateContent() {
       exit={{ y: 20, opacity: 0 }}
     >
       <div className="flex flex-wrap gap-4 justify-center">
-        <iframe id='kofiframe'
-          src='https://ko-fi.com/obtolam/?hidefeed=true&widget=true&embed=true&preview=true'
-          height='400'
-          width='400'
-          title='obtolam'>
-        </iframe>
+        <iframe
+          id="kofiframe"
+          src="https://ko-fi.com/obtolam/?hidefeed=true&widget=true&embed=true&preview=true"
+          height="400"
+          width="400"
+          title="obtolam"
+        ></iframe>
       </div>
     </motion.div>
   )

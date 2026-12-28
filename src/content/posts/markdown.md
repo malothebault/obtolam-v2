@@ -249,7 +249,7 @@ En temps normal, ce contenu sera caché ||cacher le contenu||, et ne s'affichera
 
 ## Intégrations
 
-Pour intéger du contenu Codepen ou Youtube, on peut utiliser la syntaxe suivante
+Pour intégrer du contenu Codepen ou Youtube, on peut utiliser la syntaxe suivante
 
 ### Codepen
 

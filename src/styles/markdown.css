@@ -51,7 +51,7 @@
 }
 
 .markdown :not(pre) > code {
-  @apply px-2 py-1 rounded bg-secondary text-sm font-semibold;
+  @apply px-2 py-1 rounded-sm bg-secondary text-sm font-semibold;
 }
 
 .markdown .code-block {
@@ -145,7 +145,7 @@
 }
 
 .markdown .spoiler {
-  @apply bg-current rounded transition-bg-color not-italic;
+  @apply bg-current rounded-sm transition-bg-color not-italic;
 }
 
 .markdown .spoiler:hover {

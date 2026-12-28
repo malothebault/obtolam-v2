@@ -1,5 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content'
+import { render } from 'astro:content'
 import type { GetStaticPaths } from 'astro'
 import MarkdownLayout from '@/layouts/MarkdownLayout.astro'
 import { getSortedPosts } from '@/utils/content'
@@ -11,7 +12,6 @@ import PostArchiveInfo from '@/components/post/PostArchiveInfo.astro'
 import { ReadingProgress } from '@/components/post/ReadingProgress'
 import { Outdate } from '@/components/post/Outdate'
 import PostNav from '@/components/post/PostNav.astro'
-import { Comments } from '@/components/comment'
 import { ActionAside } from '@/components/post/ActionAside'
 import { PostCopyright } from '@/components/post/PostCopyright'
 
@@ -19,7 +19,7 @@ export const getStaticPaths = (async () => {
   const sortedPosts = await getSortedPosts()
 
   return sortedPosts.map((post, index) => ({
-    params: { slug: post.slug },
+    params: { slug: post.id },
     props: {
       current: post,
       prev: index > 0 ? sortedPosts[index - 1] : undefined,
@@ -36,9 +36,9 @@ interface Props {
 
 const { current, prev, next } = Astro.props
 
-const { headings, Content, remarkPluginFrontmatter } = await current.render()
+const { headings, Content, remarkPluginFrontmatter } = await render(current)
 
-const mdSlug = `/posts/${current.slug}`
+const mdSlug = `/posts/${current.id}`
 
 const mdDescription = concat(current.data.category || '', current.data.tags.join(', '))
 
@@ -103,9 +103,15 @@ const lastMod = current.data.lastMod || current.data.date
     </div>
     <div data-pagefind-ignore>
       <section class="space-y-6">
-        <PostCopyright title={current.data.title} slug={mdSlug} lastMod={lastMod} client:visible />
+        <div>
+          <PostCopyright
+            title={current.data.title}
+            slug={mdSlug}
+            lastMod={lastMod}
+            client:visible
+          />
+        </div>
         <PostNav prev={prev} next={next} />
-        {current.data.comments && <Comments />}
       </section>
     </div>
   </div>

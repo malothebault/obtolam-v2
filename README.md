@@ -2,8 +2,8 @@
 
 Gyoza is a static blog template built with Astro and React.
 
-![astro version](https://img.shields.io/badge/astro-4.6-red)
-![node version](https://img.shields.io/badge/node-18.18-green)
+![astro version](https://img.shields.io/badge/astro-7.2-red)
+![node version](https://img.shields.io/badge/node-22.12%2B-green)
 
 Demo Site:
 
@@ -20,9 +20,7 @@ Enjoy it!
 - ✅ Support for sitemaps
 - ✅ Supports RSS feeds
 - ✅ Night mode support
-- ✅ Graying of special dates
 - ✅ Simple and clean color scheme and theme
-- ✅ Support comment system
 - ✅ Code highlighting support
 
 ## 🔧 Tech Stack
@@ -51,7 +49,7 @@ Go to: [Documentation](https://gyoza.lxchapu.com/posts/guide)
 │   ├── styles/
 │   ├── utils/
 │   └── config.json
-├── astro.config.mjs
+├── astro.config.js
 ├── README.md
 ├── package.json
 └── tsconfig.json
@@ -67,4 +65,4 @@ La configuration du site est sauvegardée dans le fichier `config.json`.
 | `pnpm dev`     | Starts local dev server at `localhost:4321`  |
 | `pnpm build`   | Build your production site to `./dist/`      |
 | `pnpm preview` | Preview your build locally, before deploying |
-| `pnpm format`  | Format code using Prettier                   |
+| `pnpm lint`    | Format code using Prettier                   |

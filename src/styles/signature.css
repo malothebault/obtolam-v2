@@ -4,7 +4,7 @@
   fill: transparent;
   animation: drawSignature 4s linear infinite;
   stroke-width: 2px;
-  stroke: theme('textColor.primary');
+  stroke: var(--text-color-primary);
 }
 
 @keyframes drawSignature {
@@ -15,6 +15,6 @@
 
   to {
     stroke-dashoffset: 0;
-    fill: theme('textColor.primary');
+    fill: var(--text-color-primary);
   }
 }
