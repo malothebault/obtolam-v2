@@ -46,7 +46,10 @@ const sizeCache = new Map()
 
 function getSize(src) {
   if (!sizeCache.has(src)) {
-    sizeCache.set(src, readSize(src))
+    const size = readSize(src)
+    sizeCache.set(src, size)
+    // Oublier les échecs, pour réessayer au prochain rendu en dev
+    size.catch(() => sizeCache.delete(src))
   }
   return sizeCache.get(src)
 }
