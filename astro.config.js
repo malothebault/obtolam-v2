@@ -9,6 +9,7 @@ import { rehypeHeading } from './src/plugins/rehypeHeading'
 import remarkDirective from 'remark-directive'
 import { remarkSpoiler } from './src/plugins/remarkSpoiler'
 import { remarkEmbed } from './src/plugins/remarkEmbed'
+import { remarkDemo } from './src/plugins/remarkDemo'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@astrojs/react'
 import sitemap from '@astrojs/sitemap'
@@ -39,7 +40,14 @@ export default defineConfig({
     syntaxHighlight: false,
     processor: unified({
       smartypants: false,
-      remarkPlugins: [remarkMath, remarkDirective, remarkEmbed, remarkSpoiler, remarkReadingTime],
+      remarkPlugins: [
+        remarkMath,
+        remarkDirective,
+        remarkEmbed,
+        remarkDemo,
+        remarkSpoiler,
+        remarkReadingTime,
+      ],
       rehypePlugins: [
         rehypeHeadingIds,
         rehypeKatex,

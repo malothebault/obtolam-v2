@@ -4,6 +4,7 @@
 @import './markdown.css';
 @import './signature.css';
 @import './swup.css';
+@import './demo.css';
 
 @custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
 

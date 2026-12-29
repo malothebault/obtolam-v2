@@ -15,6 +15,7 @@ import { Outdate } from '@/components/post/Outdate'
 import PostNav from '@/components/post/PostNav.astro'
 import { ActionAside, ActionBar } from '@/components/post/ActionAside'
 import { PostCopyright } from '@/components/post/PostCopyright'
+import DemoLoader from '@/components/post/DemoLoader.astro'
 
 export const getStaticPaths = (async () => {
   const sortedPosts = await getSortedPosts()
@@ -92,6 +93,7 @@ const lastMod = current.data.lastMod || current.data.date
       <MarkdownWrapper>
         <Content />
       </MarkdownWrapper>
+      {current.body?.includes(':::demo') && <DemoLoader />}
     </div>
     <div class="hidden lg:block" data-pagefind-ignore>
       <aside class="sticky top-20">
