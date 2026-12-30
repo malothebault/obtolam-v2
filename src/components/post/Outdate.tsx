@@ -22,8 +22,9 @@ export function Outdate({ lastMod }: { lastMod: Date }) {
           exit={{ opacity: 0 }}
         >
           <span>
-          Ce billet a été modifié pour la dernière fois le {getFormattedDate(lastMod)}. <br/>
-          Certaines parties peuvent ne plus être d'actualité. Contactez moi si vous avez des questions !
+            Ce billet a été modifié pour la dernière fois le {getFormattedDate(lastMod)}. <br />
+            Certaines parties peuvent ne plus être d'actualité. Contactez-moi si vous avez des
+            questions !
           </span>
         </motion.div>
       )}

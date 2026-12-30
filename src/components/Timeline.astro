@@ -1,6 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content'
-import { getShortDate } from '@/utils/date'
+import { getShortDate, getYear } from '@/utils/date'
 
 interface Props {
   posts: CollectionEntry<'posts'>[]
@@ -14,7 +14,7 @@ const groupedPosts = posts.reduce<
     posts: CollectionEntry<'posts'>[]
   }[]
 >((acc, cur) => {
-  const year = cur.data.date.getFullYear()
+  const year = getYear(cur.data.date)
   const lastYearGroup = acc[acc.length - 1]
   if (lastYearGroup && lastYearGroup.year === year) {
     lastYearGroup.posts.push(cur)
@@ -45,8 +45,8 @@ const groupedPosts = posts.reduce<
                 {getShortDate(post.data.date)}
               </span>
               <a
-                class="hover:text-accent/80 hover:underline underline-offset-2"
-                href={`/posts/${post.slug}`}
+                class="hover:text-accent hover:underline underline-offset-2"
+                href={`/posts/${post.id}`}
               >
                 {post.data.title}
               </a>

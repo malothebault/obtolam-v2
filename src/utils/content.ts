@@ -1,4 +1,4 @@
-import { getCollection } from 'astro:content'
+import { getCollection, render } from 'astro:content'
 
 // Obtenir tous les articles
 async function getAllPosts() {
@@ -9,7 +9,7 @@ async function getAllPosts() {
   return allPosts
 }
 
-// Obtenir tous les articles，发布日期升序
+// Obtenir tous les articles, du plus ancien au plus récent
 async function getNewestPosts() {
   const allPosts = await getAllPosts()
 
@@ -18,7 +18,7 @@ async function getNewestPosts() {
   })
 }
 
-// Obtenir tous les articles，发布日期降序
+// Obtenir tous les articles, du plus récent au plus ancien
 export async function getOldestPosts() {
   const allPosts = await getAllPosts()
 
@@ -27,7 +27,7 @@ export async function getOldestPosts() {
   })
 }
 
-// Obtenir tous les articles，置顶优先，发布日期降序
+// Obtenir tous les articles, épinglés d'abord, puis du plus récent au plus ancien
 export async function getSortedPosts() {
   const allPosts = await getAllPosts()
 
@@ -40,12 +40,12 @@ export async function getSortedPosts() {
   })
 }
 
-// Obtenir tous les articles的字数
+// Obtenir le nombre total de mots des articles
 export async function getAllPostsWordCount() {
   const allPosts = await getAllPosts()
 
   const promises = allPosts.map((post) => {
-    return post.render()
+    return render(post)
   })
 
   const res = await Promise.all(promises)
@@ -57,12 +57,12 @@ export async function getAllPostsWordCount() {
   return wordCount
 }
 
-// 转换为 URL 安全的 slug，删除点，空格转为短横线，大写转为小写
+// Convertir en slug pour URL : sans points, espaces en tirets, tout en minuscules
 export function slugify(text: string) {
   return text.replace(/\./g, '').replace(/\s/g, '-').toLowerCase()
 }
 
-// 获取所有分类
+// Obtenir toutes les catégories
 export async function getAllCategories() {
   const newestPosts = await getNewestPosts()
 
@@ -89,7 +89,7 @@ export async function getAllCategories() {
   return allCategories
 }
 
-// 获取所有标签
+// Obtenir tous les tags
 export async function getAllTags() {
   const newestPosts = await getNewestPosts()
 
@@ -116,7 +116,7 @@ export async function getAllTags() {
   return allTags
 }
 
-// 获取热门标签
+// Obtenir les tags les plus utilisés
 export async function getHotTags(len = 5) {
   const allTags = await getAllTags()
 

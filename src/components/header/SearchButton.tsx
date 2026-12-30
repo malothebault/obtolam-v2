@@ -1,7 +1,8 @@
 import { motion } from 'framer-motion'
 import { useCurrentModal, useModal } from '@/components/ui/modal'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useDebounceValue } from '@/hooks/useDebounceValue'
+import { pluralize } from '@/utils/text'
 
 let pagefind: any = null
 async function loadPagefind() {
@@ -16,6 +17,7 @@ export function SearchButton() {
 
   const openModal = () => {
     present({
+      id: 'search',
       content: <SearchPanel />,
     })
   }
@@ -24,9 +26,9 @@ export function SearchButton() {
 
   return (
     <button
-      className="size-9 rounded-full shadow-lg shadow-zinc-800/5 border border-primary bg-white/50 dark:bg-zinc-800/50 backdrop-blur"
+      className="size-9 rounded-full shadow-lg shadow-zinc-800/5 border border-primary bg-white/50 dark:bg-zinc-800/50 backdrop-blur-sm"
       type="button"
-      aria-label="Search"
+      aria-label="Rechercher"
       onClick={openModal}
     >
       <i className="iconfont icon-search"></i>
@@ -38,28 +40,56 @@ function SearchPanel() {
   const [keyword, setKeyword] = useState('')
   const [isLoading, setIsLoading] = useState(false)
   const [results, setResults] = useState<any[]>([])
+  // Mot-clé auquel correspondent les résultats affichés
+  const [searchedKeyword, setSearchedKeyword] = useState('')
   const debouncedKeyword = useDebounceValue(keyword, 350)
+  const firstResultRef = useRef<HTMLAnchorElement>(null)
+  const shouldOpenFirst = useRef(false)
 
   const { dismiss } = useCurrentModal()
 
-  async function search(value: string) {
-    if (!value) {
-      setResults([])
-      return
-    }
-    setIsLoading(true)
-    await loadPagefind()
-    if (pagefind) {
-      const res = await pagefind.search(value)
-      const nextResults = await Promise.all(res.results.map((r: any) => r.data()))
-      setResults(nextResults)
-    }
-    setIsLoading(false)
-  }
-
   useEffect(() => {
+    let isStale = false
+
+    async function search(value: string) {
+      let nextResults: any[] = []
+      if (value) {
+        setIsLoading(true)
+        await loadPagefind()
+        if (pagefind) {
+          const res = await pagefind.search(value)
+          nextResults = await Promise.all(res.results.map((r: any) => r.data()))
+        }
+      }
+      if (isStale) return
+      setResults(nextResults)
+      setSearchedKeyword(value)
+      setIsLoading(false)
+    }
+
     search(debouncedKeyword)
+
+    return () => {
+      isStale = true
+    }
   }, [debouncedKeyword])
+
+  // Entrée pressée avant l'arrivée des résultats : ouvrir le premier dès qu'il est là
+  useEffect(() => {
+    if (shouldOpenFirst.current && !isLoading && searchedKeyword === keyword) {
+      shouldOpenFirst.current = false
+      firstResultRef.current?.click()
+    }
+  }, [isLoading, searchedKeyword, keyword])
+
+  function handleKeyDown(event: React.KeyboardEvent) {
+    if (event.key !== 'Enter' || event.nativeEvent.isComposing || !keyword) return
+    if (!isLoading && searchedKeyword === keyword) {
+      firstResultRef.current?.click()
+    } else {
+      shouldOpenFirst.current = true
+    }
+  }
 
   let resultList = null
   if (import.meta.env.DEV) {
@@ -74,7 +104,9 @@ function SearchPanel() {
           </svg>
           <div>
             <div className="font-semibold mb-1">Désolé</div>
-            <div className="text-sm">Cette fonctionnalité est basée sur Pagefind. Veuillez réessayer après la compilation.</div>
+            <div className="text-sm">
+              Cette fonctionnalité est basée sur Pagefind. Veuillez réessayer après la compilation.
+            </div>
           </div>
         </div>
       </div>
@@ -123,13 +155,14 @@ function SearchPanel() {
   } else {
     resultList = (
       <>
-        <div className="text-sm px-3 mb-2">J'ai {results.length} résultats</div>
-        {results.map((item) => {
+        <div className="text-sm px-3 mb-2">J'ai {pluralize(results.length, 'résultat')}</div>
+        {results.map((item, index) => {
           return (
             <a
+              ref={index === 0 ? firstResultRef : undefined}
               href={item.url}
               key={item.url}
-              className="hover:bg-accent/10 rounded block px-3 py-2"
+              className="hover:bg-accent/10 rounded-sm block px-3 py-2"
               onClick={dismiss}
             >
               <div className="font-semibold">{item.meta.title}</div>
@@ -149,12 +182,16 @@ function SearchPanel() {
       exit={{ y: 20, opacity: 0 }}
     >
       <input
-        className="px-4 py-3 outline-none bg-transparent border-b border-primary"
+        className="px-4 py-3 outline-hidden bg-transparent border-b border-primary"
         type="text"
-        placeholder="Search..."
+        placeholder="Rechercher..."
         maxLength={64}
         value={keyword}
-        onChange={(e) => setKeyword(e.target.value)}
+        onChange={(e) => {
+          shouldOpenFirst.current = false
+          setKeyword(e.target.value)
+        }}
+        onKeyDown={handleKeyDown}
       />
       <div className="px-4 py-3 overflow-y-auto grow">{resultList}</div>
       <div className="px-3 py-2 flex justify-end">
@@ -164,7 +201,7 @@ function SearchPanel() {
           rel="noopener noreferrer"
           className="flex items-center "
         >
-          <span className="mr-2 text-xs">Search by</span>
+          <span className="mr-2 text-xs">Recherche par</span>
           <span className="font-semibold">pagefind</span>
         </a>
       </div>

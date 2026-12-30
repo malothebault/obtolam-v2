@@ -46,13 +46,59 @@ export function ActionAside() {
   )
 }
 
-function ShareButton() {
+// Version mobile, affichée sous l'article
+export function ActionBar() {
+  return (
+    <div className="flex flex-wrap justify-center gap-3">
+      <ShareButton showLabel />
+      <DonateButton showLabel />
+    </div>
+  )
+}
+
+function ActionButton({
+  icon,
+  label,
+  showLabel,
+  onClick,
+}: {
+  icon: string
+  label: string
+  showLabel?: boolean
+  onClick: () => void
+}) {
+  if (showLabel) {
+    return (
+      <button
+        type="button"
+        className="px-4 py-2 flex items-center gap-2 rounded-full border border-primary text-sm hover:text-accent"
+        onClick={onClick}
+      >
+        <i className={clsx('iconfont', icon)}></i>
+        <span>{label}</span>
+      </button>
+    )
+  }
+
+  return (
+    <button
+      type="button"
+      aria-label={label}
+      className="size-6 text-xl leading-none hover:text-accent"
+      onClick={onClick}
+    >
+      <i className={clsx('iconfont', icon)}></i>
+    </button>
+  )
+}
+
+function ShareButton({ showLabel }: { showLabel?: boolean }) {
   const postSlug = useAtomValue(metaSlugAtom)
   const postTitle = useAtomValue(metaTitleAtom)
   const { present } = useModal()
 
   const url = new URL(postSlug, site.url).href
-  const text = `Hey, je pense que cet article,「${postTitle}」 va te plaire !`
+  const text = `Hey, je pense que cet article, « ${postTitle} », va te plaire !`
 
   const openModal = () => {
     present({
@@ -61,42 +107,40 @@ function ShareButton() {
   }
 
   return (
-    <button
-      type="button"
-      aria-label="Share this post"
-      className="size-6 text-xl leading-none hover:text-accent"
-      onClick={() => openModal()}
-    >
-      <i className="iconfont icon-share"></i>
-    </button>
+    <ActionButton
+      icon="icon-share"
+      label="Partager l'article"
+      showLabel={showLabel}
+      onClick={openModal}
+    />
   )
 }
 
 function ShareModal({ url, text }: { url: string; text: string }) {
   return (
     <motion.div
-      className="bg-primary rounded-lg p-2 min-w-[420px] border border-primary flex flex-col"
+      className="bg-primary rounded-lg p-2 w-[420px] max-w-[90vw] border border-primary flex flex-col"
       initial={{ opacity: 0, scale: 0.8 }}
       animate={{ opacity: 1, scale: 1 }}
       exit={{ opacity: 0, scale: 0.8 }}
     >
       <h2 className="px-3 py-1 font-bold">Partager l'article</h2>
       <hr className="my-2 border-primary" />
-      <div className="px-3 py-2 grid grid-cols-[180px_auto] gap-3">
-        <QR.QRCodeSVG value={url} size={180} />
+      <div className="px-3 py-2 grid sm:grid-cols-[180px_auto] gap-3">
+        <QR.QRCodeSVG className="hidden sm:block" value={url} size={180} />
         <div className="flex flex-col gap-2">
           <div className="text-sm">Partager sur...</div>
           <ul className="flex flex-col gap-2">
             {shareList.map((item) => (
-              <li
-                className="px-2 py-1 flex gap-2 cursor-pointer rounded-md hover:bg-secondary"
-                key={item.name}
-                onClick={() => item.onClick({ url, text })}
-                role="button"
-                aria-label={`Share to ${item.name}`}
-              >
-                <i className={clsx('iconfont text-accent', item.icon)}></i>
-                <span>{item.name}</span>
+              <li key={item.name}>
+                <button
+                  type="button"
+                  className="w-full px-2 py-1 flex gap-2 rounded-md hover:bg-secondary"
+                  onClick={() => item.onClick({ url, text })}
+                >
+                  <i className={clsx('iconfont text-accent', item.icon)}></i>
+                  <span>{item.name}</span>
+                </button>
               </li>
             ))}
           </ul>
@@ -106,7 +150,7 @@ function ShareModal({ url, text }: { url: string; text: string }) {
   )
 }
 
-function DonateButton() {
+function DonateButton({ showLabel }: { showLabel?: boolean }) {
   const { present } = useModal()
 
   const openDonate = () => {
@@ -116,14 +160,12 @@ function DonateButton() {
   }
 
   return (
-    <button
-      type="button"
-      aria-label="Donate to author"
-      className="size-6 text-xl leading-none hover:text-accent"
-      onClick={() => openDonate()}
-    >
-      <i className="iconfont icon-user-heart"></i>
-    </button>
+    <ActionButton
+      icon="icon-user-heart"
+      label="Faire un don"
+      showLabel={showLabel}
+      onClick={openDonate}
+    />
   )
 }
 
@@ -135,12 +177,14 @@ function DonateContent() {
       exit={{ y: 20, opacity: 0 }}
     >
       <div className="flex flex-wrap gap-4 justify-center">
-        <iframe id='kofiframe'
-          src='https://ko-fi.com/obtolam/?hidefeed=true&widget=true&embed=true&preview=true'
-          height='400'
-          width='400'
-          title='obtolam'>
-        </iframe>
+        <iframe
+          id="kofiframe"
+          src="https://ko-fi.com/obtolam/?hidefeed=true&widget=true&embed=true&preview=true"
+          height="400"
+          width="400"
+          title="Faire un don à Obtolam sur Ko-fi"
+          className="max-w-[90vw]"
+        ></iframe>
       </div>
     </motion.div>
   )

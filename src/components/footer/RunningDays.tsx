@@ -11,7 +11,7 @@ export function RunningDays() {
   }, [])
 
   if (days < 0) {
-    return <span>Oups! Le site web n'est pas encore publié</span>
+    return <span>Oups ! Le site web n'est pas encore publié</span>
   }
 
   return <span>Le site fonctionne depuis {days} jours 🥳</span>

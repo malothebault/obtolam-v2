@@ -29,7 +29,7 @@ Vous devriez éviter de recréer le titre de l'article dans le corps du Markdown
 
 ## Paragraphes
 
-Xerum, quo qui aut unt expliquam qui dolut labo. Aque venitatiusda cum, voluptionse latur sitiae dolessi aut parist aut dollo enim qui voluptate ma dolestendit peritin re plis aut quas inctum laceat est volestemque commosa as cus endigna tectur, offic to cor sequas etum rerum idem sintibus eiur? Quianimin porecus evelectur, cum que nis nust voloribus ratem aut omnimi, sitatur? Quiatem. Nam, omnis sum am facea corem alique molestrunt et eos evelece arcillit ut aut eos eos nus, sin conecerem erum fuga. Ri oditatquam, ad quibus unda veliamenimin cusam et facea ipsamus es exerum sitate dolores editium rerore eost, temped molorro ratiae volorro te reribus dolorer sperchicium faceata tiustia prat.
+Un paragraphe est un bloc de texte séparé des autres par une ligne vide. Celui-ci est volontairement long, afin de montrer comment le texte se répartit sur plusieurs lignes, sur un grand écran comme sur un téléphone. Il ne raconte rien de particulier : il permet surtout de vérifier l'interligne, la largeur des lignes et la lisibilité de la police. En général, un paragraphe développe une seule idée. Quand l'idée change, on va à la ligne et on en commence un autre. Les paragraphes courts se lisent plus facilement à l'écran, surtout sur un téléphone, où quelques phrases suffisent à remplir la hauteur visible.
 
 Utilisez deux espaces à la fin de la ligne pour un saut de ligne dans le paragraphe
 
@@ -62,7 +62,7 @@ Ceci est un **contenu important**, ceci est un _contenu secondaire_
 
 L'élément blockquote représente un contenu cité d'une autre source, optionnellement avec une citation qui doit être dans un élément `footer` ou `cite`, et optionnellement avec des modifications en ligne telles que des annotations et des abréviations.
 
-> Tiam, ad mint andaepu dandae nostion secatur sequo quae.  
+> Une citation peut s'étendre sur plusieurs lignes.  
 > **Notez** que vous pouvez utiliser la _syntaxe Markdown_ dans une citation.
 
 Citation imbriquée
@@ -102,7 +102,7 @@ Définir l'alignement des cellules
 | Alice | 23  | Banane |
 | John  | 28  | Orange |
 
-Supporte le Markdown en ligne
+Prend en charge le Markdown en ligne
 
 | Italique   | Gras     | Code   |
 | ---------- | -------- | ------ |
@@ -110,9 +110,9 @@ Supporte le Markdown en ligne
 
 Débordement de tableau
 
-| A                                                        | B                                                                                                             | C                                                                                                                                    | D                                                 | E                                                          | F                                                                    |
-| -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------- | ---------------------------------------------------------- | -------------------------------------------------------------------- |
-| Lorem ipsum dolor sit amet, consectetur adipiscing elit. | Phasellus ultricies, sapien non euismod aliquam, dui ligula tincidunt odio, at accumsan nulla sapien eget ex. | Proin eleifend dictum ipsum, non euismod ipsum pulvinar et. Vivamus sollicitudin, quam in pulvinar aliquam, metus elit pretium purus | Proin sit amet velit nec enim imperdiet vehicula. | Ut bibendum vestibulum quam, eu egestas turpis gravida nec | Sed scelerisque nec turpis vel viverra. Vivamus vitae pretium sapien |
+| A                                            | B                                                                                                     | C                                                                                                                                              | D                                            | E                                                        | F                                                                          |
+| -------------------------------------------- | ----------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------------------------- |
+| Une cellule qui contient une phrase entière. | Une deuxième cellule, nettement plus longue, pour forcer le tableau à dépasser la largeur de la page. | Une troisième cellule encore plus longue : sur un petit écran, on fait défiler le tableau horizontalement, sans que le reste de la page bouge. | Une cellule de longueur moyenne pour varier. | Une autre phrase, pour ajouter encore un peu de largeur. | La dernière cellule, que l'on découvre en allant jusqu'au bout du tableau. |
 
 ## Blocs de code
 
@@ -249,9 +249,9 @@ En temps normal, ce contenu sera caché ||cacher le contenu||, et ne s'affichera
 
 ## Intégrations
 
-Pour intéger du contenu Codepen ou Youtube, on peut utiliser la syntaxe suivante
+Pour intégrer du contenu CodePen ou YouTube, on peut utiliser la syntaxe suivante :
 
-### Codepen
+### CodePen
 
 ```md
 ::codepen{#dPbmrj author="ricardospalves"}

@@ -1,25 +1,27 @@
 ---
 import type { CollectionEntry } from 'astro:content'
+import { render } from 'astro:content'
 import type { GetStaticPaths } from 'astro'
 import MarkdownLayout from '@/layouts/MarkdownLayout.astro'
 import { getSortedPosts } from '@/utils/content'
 import MarkdownWrapper from '@/components/MarkdownWrapper.astro'
 import SectionBlock from '@/components/SectionBlock.astro'
 import { PostToc } from '@/components/post/PostToc'
+import MobileToc from '@/components/post/MobileToc.astro'
 import PostMetaInfo from '@/components/post/PostMetaInfo.astro'
 import PostArchiveInfo from '@/components/post/PostArchiveInfo.astro'
 import { ReadingProgress } from '@/components/post/ReadingProgress'
 import { Outdate } from '@/components/post/Outdate'
 import PostNav from '@/components/post/PostNav.astro'
-import { Comments } from '@/components/comment'
-import { ActionAside } from '@/components/post/ActionAside'
+import { ActionAside, ActionBar } from '@/components/post/ActionAside'
 import { PostCopyright } from '@/components/post/PostCopyright'
+import DemoLoader from '@/components/post/DemoLoader.astro'
 
 export const getStaticPaths = (async () => {
   const sortedPosts = await getSortedPosts()
 
   return sortedPosts.map((post, index) => ({
-    params: { slug: post.slug },
+    params: { slug: post.id },
     props: {
       current: post,
       prev: index > 0 ? sortedPosts[index - 1] : undefined,
@@ -36,9 +38,9 @@ interface Props {
 
 const { current, prev, next } = Astro.props
 
-const { headings, Content, remarkPluginFrontmatter } = await current.render()
+const { headings, Content, remarkPluginFrontmatter } = await render(current)
 
-const mdSlug = `/posts/${current.slug}`
+const mdSlug = `/posts/${current.id}`
 
 const mdDescription = concat(current.data.category || '', current.data.tags.join(', '))
 
@@ -84,18 +86,19 @@ const lastMod = current.data.lastMod || current.data.date
         <div>
           <Outdate lastMod={lastMod} client:idle />
         </div>
+        <MobileToc headings={headings} />
       </header>
     </div>
     <div class="col-start-1 min-w-0">
       <MarkdownWrapper>
         <Content />
       </MarkdownWrapper>
+      {current.body?.includes(':::demo') && <DemoLoader />}
     </div>
     <div class="hidden lg:block" data-pagefind-ignore>
       <aside class="sticky top-20">
         <SectionBlock title="Sommaire">
           <PostToc headings={headings} client:idle />
-          <hr class="my-2 border-primary max-w-[100px]" />
           <ReadingProgress client:idle />
         </SectionBlock>
         <ActionAside client:idle />
@@ -103,9 +106,18 @@ const lastMod = current.data.lastMod || current.data.date
     </div>
     <div data-pagefind-ignore>
       <section class="space-y-6">
-        <PostCopyright title={current.data.title} slug={mdSlug} lastMod={lastMod} client:visible />
+        <div class="lg:hidden">
+          <ActionBar client:visible />
+        </div>
+        <div>
+          <PostCopyright
+            title={current.data.title}
+            slug={mdSlug}
+            lastMod={lastMod}
+            client:visible
+          />
+        </div>
         <PostNav prev={prev} next={next} />
-        {current.data.comments && <Comments />}
       </section>
     </div>
   </div>

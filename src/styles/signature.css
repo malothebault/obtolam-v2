@@ -1,10 +1,27 @@
+/* Les !important remplacent le fill écrit en dur dans signature.svg */
 .animated-signature path {
   stroke-dasharray: 2400;
-  stroke-dashoffset: 2400;
-  fill: transparent;
-  animation: drawSignature 4s linear infinite;
   stroke-width: 2px;
-  stroke: theme('textColor.primary');
+  stroke: var(--text-color-primary);
+}
+
+.animated-signature:not(.is-drawing) path {
+  stroke-dashoffset: 2400;
+  fill: transparent !important;
+}
+
+.animated-signature.is-drawing path {
+  animation: drawSignature 4s linear forwards;
+}
+
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  .animated-signature path,
+  .animated-signature:not(.is-drawing) path,
+  .animated-signature.is-drawing path {
+    animation: none;
+    stroke-dashoffset: 0;
+    fill: var(--text-color-primary) !important;
+  }
 }
 
 @keyframes drawSignature {
@@ -15,6 +32,6 @@
 
   to {
     stroke-dashoffset: 0;
-    fill: theme('textColor.primary');
+    fill: var(--text-color-primary);
   }
 }

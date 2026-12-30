@@ -23,11 +23,11 @@ export function AnimatedLogo() {
 
 function Logo() {
   return (
-    <a className="block" href="/" title="Nav to home">
+    <a className="block" href="/" title="Retour à l'accueil">
       <img
-        className="size-[40px] select-none object-cover rounded-2xl"
+        className="size-[40px] select-none object-cover rounded-full dark:bg-zinc-800"
         src={site.appleTouchIcon}
-        alt="Site owner avatar"
+        alt="Logo du site"
       />
     </a>
   )

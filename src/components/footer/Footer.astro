@@ -2,6 +2,7 @@
 import { ThemeSwitch } from './ThemeSwitch'
 import { author, footer } from '@/config.json'
 import { getAllPostsWordCount } from '@/utils/content'
+import { formatDecimal } from '@/utils/text'
 import { RunningDays } from './RunningDays'
 import Link from './Link.astro'
 
@@ -11,15 +12,15 @@ const copyDate = sinceYear === thisYear ? thisYear : `${sinceYear} - ${thisYear}
 
 const wordCount = await getAllPostsWordCount()
 
-const wordCountStr = (wordCount / 1000).toFixed(1) + 'k'
+const wordCountStr = formatDecimal(wordCount / 1000, 1) + 'k'
 ---
 
 <footer class="relative z-1 py-8 px-4 md:px-8 border-t border-primary text-secondary text-sm">
   <div class="text-center space-y-2">
     <div>
-      Powered by
+      Propulsé par
       <Link href="https://astro.build/">Astro</Link>
-      & Designed by
+      & conçu avec
       <Link href="https://github.com/lxchapu/astro-gyoza">Gyoza</Link>
     </div>
     <div class="space-x-1">

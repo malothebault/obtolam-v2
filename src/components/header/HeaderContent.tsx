@@ -61,7 +61,7 @@ function HeaderMenu({ isBgShow }: { isBgShow: boolean }) {
   const [mouseY, setMouseY] = useState(0)
   const [radius, setRadius] = useState(0)
 
-  const background = `radial-gradient(${radius}px circle at ${mouseX}px ${mouseY}px, rgb(var(--color-accent) / 0.12) 0%, transparent 65%)`
+  const background = `radial-gradient(${radius}px circle at ${mouseX}px ${mouseY}px, rgb(var(--accent-rgb) / 0.12) 0%, transparent 65%)`
 
   const handleMouseMove = ({ clientX, clientY, currentTarget }: React.MouseEvent) => {
     const bounds = currentTarget.getBoundingClientRect()
@@ -73,7 +73,7 @@ function HeaderMenu({ isBgShow }: { isBgShow: boolean }) {
   return (
     <nav
       className={clsx('relative rounded-full group pointer-events-auto duration-200', {
-        'bg-gradient-to-b from-zinc-50/70 to-white/90 shadow-lg shadow-zinc-800/5 ring-1 ring-zinc-900/5 backdrop-blur-md dark:from-zinc-900/70 dark:to-zinc-800/90 dark:ring-zinc-100/10':
+        'bg-linear-to-b from-zinc-50/70 to-white/90 shadow-lg shadow-zinc-800/5 ring-1 ring-zinc-900/5 backdrop-blur-md dark:from-zinc-900/70 dark:to-zinc-800/90 dark:ring-zinc-100/10':
           isBgShow,
       })}
       onMouseMove={handleMouseMove}
@@ -125,7 +125,7 @@ function HeaderMenuItem({
         <span>{title}</span>
       </div>
       {isActive && (
-        <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-accent/70 to-transparent"></div>
+        <div className="absolute inset-x-0 bottom-0 h-px bg-linear-to-r from-transparent via-accent/70 to-transparent"></div>
       )}
     </a>
   )

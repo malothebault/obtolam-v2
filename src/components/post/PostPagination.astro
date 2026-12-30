@@ -8,7 +8,8 @@ interface Props {
 const { current, total, getPageUrl } = Astro.props
 
 const items = []
-if (current > 1) items.push({ isButton: true, page: current - 1, icon: 'left', label: '上一页' })
+if (current > 1)
+  items.push({ isButton: true, page: current - 1, icon: 'left', label: 'Page précédente' })
 if (current > 1) items.push({ isButton: true, page: 1 })
 if (current > 3) items.push({ isButton: false, icon: 'more' })
 if (current > 2) items.push({ isButton: true, page: current - 1 })
@@ -17,7 +18,7 @@ if (current < total - 1) items.push({ isButton: true, page: current + 1 })
 if (current < total - 2) items.push({ isButton: false, icon: 'more' })
 if (current < total) items.push({ isButton: true, page: total })
 if (current < total)
-  items.push({ isButton: true, page: current + 1, icon: 'right', label: '下一页' })
+  items.push({ isButton: true, page: current + 1, icon: 'right', label: 'Page suivante' })
 ---
 
 <div class="mt-12 flex items-center justify-center gap-2">
@@ -37,7 +38,9 @@ if (current < total)
         return (
           <span
             class="size-8 rounded-lg flex items-center justify-center cursor-default select-none"
-            class:list={[{ 'text-white bg-accent dark:text-black': item.page === current }]}
+            class:list={[
+              { 'text-white bg-(--text-color-accent) dark:text-black': item.page === current },
+            ]}
           >
             {item.icon ? <i class={`iconfont icon-${item.icon}`} /> : item.page}
           </span>

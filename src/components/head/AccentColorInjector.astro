@@ -1,47 +1,69 @@
-<script>
-  import chroma from 'chroma-js'
-  import { color as themeColor } from '@/config.json'
+---
+import chroma from 'chroma-js'
+import { color as themeColor } from '@/config.json'
 
-  function pickRandomAccent() {
-    const seed = (Math.random() * themeColor.accent.length) | 0
-    return themeColor.accent[seed]
-  }
+// Les couleurs de chaque accent sont calculées au build. Le script en ligne choisit
+// seulement un accent par visite, avant le premier affichage.
+const accentKey = 'gyoza-accent'
+const accentCount = themeColor.accent.length
 
-  function getRgbVal(color: chroma.Color) {
-    return color.rgb().join(' ')
-  }
+type Mode = 'light' | 'dark'
 
-  function injectColor() {
-    const accentColor = pickRandomAccent()
-
-    const rootBgColor = {
-      light: chroma.mix('rgb(250,250,250)', accentColor.light, 0.05, 'rgb'),
-      dark: chroma.mix('rgb(0,2,18)', accentColor.dark, 0.12, 'rgb'),
-    }
-
-    const $style = document.createElement('style')
-    $style.textContent = `html {
-  --color-accent: ${getRgbVal(chroma(accentColor.light))};
-  --color-bg-root: ${getRgbVal(rootBgColor.light)};
-  --color-bg-primary: ${getRgbVal(chroma(themeColor.bg.primary.light))};
-  --color-bg-secondary: ${getRgbVal(chroma(themeColor.bg.secondary.light))};
-  --color-text-primary: ${getRgbVal(chroma(themeColor.text.primary.light))};
-  --color-text-secondary: ${getRgbVal(chroma(themeColor.text.secondary.light))};
-  --color-border-primary: ${getRgbVal(chroma(themeColor.border.primary.light))};
+function getRgbVal(color: chroma.Color | string) {
+  return chroma(color).rgb().join(' ')
 }
-[data-theme='dark'] {
-  --color-accent: ${getRgbVal(chroma(accentColor.dark))};
-  --color-bg-root: ${getRgbVal(rootBgColor.dark)};
-  --color-bg-primary: ${getRgbVal(chroma(themeColor.bg.primary.dark))};
-  --color-bg-secondary: ${getRgbVal(chroma(themeColor.bg.secondary.dark))};
-  --color-text-primary: ${getRgbVal(chroma(themeColor.text.primary.dark))};
-  --color-text-secondary: ${getRgbVal(chroma(themeColor.text.secondary.dark))};
-  --color-border-primary: ${getRgbVal(chroma(themeColor.border.primary.dark))};
-}`
-    document.head.appendChild($style)
+
+// Variante de l'accent pour le texte : même teinte, au moins 4,5:1 même sur un fond teinté
+function getReadableAccent(accent: string, bg: string) {
+  const tintedBg = chroma.mix(bg, accent, 0.15, 'rgb')
+  const isDarkBg = tintedBg.luminance() < 0.18
+  let color = chroma(accent)
+  for (let i = 0; i < 60 && chroma.contrast(color, tintedBg) < 4.5; i++) {
+    color = isDarkBg ? color.brighten(0.1) : color.darken(0.1)
   }
+  return color
+}
 
-  injectColor()
+function getBaseVars(mode: Mode) {
+  return [
+    `--color-bg-primary:${getRgbVal(themeColor.bg.primary[mode])}`,
+    `--color-bg-secondary:${getRgbVal(themeColor.bg.secondary[mode])}`,
+    `--color-text-primary:${getRgbVal(themeColor.text.primary[mode])}`,
+    `--color-text-secondary:${getRgbVal(themeColor.text.secondary[mode])}`,
+    `--color-border-primary:${getRgbVal(themeColor.border.primary[mode])}`,
+  ].join(';')
+}
 
-  document.addEventListener('swup:content:replace', injectColor)
+function getAccentVars(accent: string, mode: Mode) {
+  const rootBg =
+    mode === 'light'
+      ? chroma.mix('rgb(250,250,250)', accent, 0.05, 'rgb')
+      : chroma.mix('rgb(0,2,18)', accent, 0.12, 'rgb')
+
+  return [
+    `--accent-rgb:${getRgbVal(accent)}`,
+    `--accent-text-rgb:${getRgbVal(getReadableAccent(accent, themeColor.bg.primary[mode]))}`,
+    `--color-bg-root:${getRgbVal(rootBg)}`,
+  ].join(';')
+}
+
+const css = [
+  // Sans JavaScript : thème clair et premier accent
+  `html{${getBaseVars('light')};${getAccentVars(themeColor.accent[0].light, 'light')}}`,
+  `[data-theme='dark']{${getBaseVars('dark')}}`,
+  ...themeColor.accent.flatMap((accent, index) => [
+    `[data-accent='${index}']{${getAccentVars(accent.light, 'light')}}`,
+    `[data-theme='dark'][data-accent='${index}']{${getAccentVars(accent.dark, 'dark')}}`,
+  ]),
+].join('')
+---
+
+<style is:inline set:html={css}></style>
+<script is:inline define:vars={{ accentKey, accentCount }}>
+  let index = parseInt(sessionStorage.getItem(accentKey) ?? '', 10)
+  if (!(index >= 0 && index < accentCount)) {
+    index = Math.floor(Math.random() * accentCount)
+    sessionStorage.setItem(accentKey, String(index))
+  }
+  document.documentElement.dataset.accent = String(index)
 </script>

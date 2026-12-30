@@ -17,7 +17,7 @@ export function remarkEmbed() {
           case 'youtube':
             data.hProperties = {
               class: 'video',
-              title: 'YouTube Video Player',
+              title: 'Lecteur vidéo YouTube',
               src: `https://www.youtube.com/embed/${id}`,
               frameBorder: 0,
               allow:
@@ -29,7 +29,7 @@ export function remarkEmbed() {
           case 'bilibili':
             data.hProperties = {
               class: 'video',
-              title: 'Bilibili Video Player',
+              title: 'Lecteur vidéo Bilibili',
               src: `//player.bilibili.com/player.html?isOutside=true&bvid=${id}`,
               frameBorder: 0,
               allowFullScreen: true,
@@ -39,7 +39,7 @@ export function remarkEmbed() {
           case 'codepen':
             data.hProperties = {
               class: 'codepen',
-              title: 'CodePen Embed',
+              title: 'Démo CodePen',
               src: `https://codepen.io/${attributes.author}/embed/${id}`,
               frameBorder: 0,
               allowFullScreen: true,
